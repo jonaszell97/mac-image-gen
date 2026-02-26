@@ -45,6 +45,9 @@ mac-image-gen = "mac_image_gen.cli:main"
 [project.urls]
 Repository = "https://github.com/jonaszell97/mac-image-gen"
 
+[tool.uv.sources]
+diffusers = { git = "https://github.com/huggingface/diffusers.git" }
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/mac_image_gen"]
 
