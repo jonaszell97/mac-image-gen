@@ -82,7 +82,6 @@ Icon
 *.pt
 *.pth
 *.gguf
-models/
 weights/
 checkpoints/
 

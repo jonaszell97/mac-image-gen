@@ -11,6 +11,8 @@ Models
 ------
 ``flux2-klein``
     FLUX.2 Klein 4B diffusion model (Apple Silicon / MPS).
+``z-image-turbo``
+    Z-Image Turbo diffusion model (Tongyi-MAI/Z-Image-Turbo, Apple Silicon / MPS).
 
 Adding a new model
 ------------------
@@ -27,6 +29,7 @@ import sys
 
 from mac_image_gen import __version__
 from mac_image_gen.models.flux2_klein import Flux2KleinGenerator
+from mac_image_gen.models.z_image_turbo import ZImageTurboGenerator
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -67,6 +70,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     Flux2KleinGenerator.add_arguments(flux2_klein_parser)
     flux2_klein_parser.set_defaults(generator_cls=Flux2KleinGenerator)
+
+    # ------------------------------------------------------------------
+    # z-image-turbo
+    # ------------------------------------------------------------------
+    z_image_turbo_parser = subparsers.add_parser(
+        "z-image-turbo",
+        help="Generate images with the Z-Image Turbo diffusion model.",
+        description=(
+            "Generate images using the Z-Image Turbo model "
+            "(Tongyi-MAI/Z-Image-Turbo) on Apple Silicon via MPS."
+        ),
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    ZImageTurboGenerator.add_arguments(z_image_turbo_parser)
+    z_image_turbo_parser.set_defaults(generator_cls=ZImageTurboGenerator)
 
     # ------------------------------------------------------------------
     # Register additional models here following the same pattern:
