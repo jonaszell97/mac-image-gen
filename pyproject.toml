@@ -33,20 +33,20 @@ dependencies = [
     "protobuf>=5.0.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pyright>=1.1.0",
+    "ruff>=0.4.0",
+]
+
 [project.scripts]
 mac-image-gen = "mac_image_gen.cli:main"
 
 [project.urls]
-Repository = "https://github.com/jonaszell/mac-image-gen"
+Repository = "https://github.com/jonaszell97/mac-image-gen"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mac_image_gen"]
-
-[tool.uv]
-dev-dependencies = [
-    "pyright>=1.1.0",
-    "ruff>=0.4.0",
-]
 
 [tool.pyright]
 include = ["src"]
