@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mac-image-gen"
+version = "0.1.0"
+description = "Command-line image generation tools for Apple Silicon Macs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["image-generation", "diffusion", "stable-diffusion", "flux", "apple-silicon", "mps"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "diffusers>=0.32.0",
+    "Pillow>=11.0.0",
+    "torch>=2.3.0",
+    "transformers>=4.40.0",
+    "accelerate>=0.30.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=5.0.0",
+]
+
+[project.scripts]
+mac-image-gen = "mac_image_gen.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jonaszell/mac-image-gen"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mac_image_gen"]
+
+[tool.uv]
+dev-dependencies = [
+    "pyright>=1.1.0",
+    "ruff>=0.4.0",
+]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "RUF"]
