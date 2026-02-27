@@ -173,7 +173,7 @@ class ZImageTurboGenerator(BaseImageGenerator):
             use_safetensors=True,
         )
         pipe.to(device)
-
+        
         # [Optional] Flash Attention — only meaningful on CUDA.
         if args.flash_attention:
             try:

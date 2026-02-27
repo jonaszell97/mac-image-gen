@@ -1,6 +1,6 @@
 # mac-image-gen
 
-Command-line image generation tools for Apple Silicon Macs. Currently supports the **FLUX.2 Klein 4B** diffusion model via the MPS backend.
+Command-line image generation tools for Apple Silicon Macs. Currently supports the **FLUX.2 Klein 4B** and **Z-Image Turbo** diffusion models via the MPS backend.
 
 ## Requirements
 
@@ -82,6 +82,47 @@ mac-image-gen flux2-klein "abstract geometric shapes" \
     --model-path /models/flux2-klein
 ```
 
+#### `z-image-turbo` — Z-Image Turbo
+
+```
+mac-image-gen z-image-turbo PROMPT [options]
+```
+
+| Argument | Default | Description |
+|---|---|---|
+| `PROMPT` | *(required)* | Text prompt describing the image(s) to generate |
+| `--negative-prompt TEXT` | built-in filter | Negative prompt to steer generation away from unwanted content |
+| `--count N` | `1` | Number of images to generate |
+| `--resolution WxH` | `1024x1024` | Output resolution, e.g. `1280x720` |
+| `--steps N` | `4` | Number of DiT denoising steps (pipeline uses `steps+1` forwards internally) |
+| `--seed INT` | random | Base seed; image *i* uses `seed + i` |
+| `--output DIR_OR_PREFIX` | prompt slug | Output directory or filename prefix |
+| `--model-path PATH_OR_ID` | `Tongyi-MAI/Z-Image-Turbo` | Local path or Hugging Face repo ID |
+| `--flash-attention` | off | Enable Flash Attention 2 if `flash_attn` is installed (CUDA only) |
+| `--compile` | off | Compile the transformer with `torch.compile` (first run slower) |
+| `--high-watermark RATIO` | system default | Override `PYTORCH_MPS_HIGH_WATERMARK_RATIO` |
+
+> **Note:** Guidance scale is fixed at `0.0` as required by the Turbo model variant.
+
+#### Examples
+
+```bash
+# Generate a single 1024×1024 image
+mac-image-gen z-image-turbo "a misty mountain at dawn"
+
+# Generate 4 images at 1024×1024, reproducible with seed 42
+mac-image-gen z-image-turbo "a futuristic city skyline at night" \
+    --count 4 --resolution 1024x1024 --seed 42
+
+# Save to a specific directory with more steps for higher quality
+mac-image-gen z-image-turbo "watercolour portrait of a fox" \
+    --count 2 --steps 12 --output ~/Pictures/foxes/
+
+# Use a locally downloaded model
+mac-image-gen z-image-turbo "abstract geometric shapes" \
+    --model-path /models/z-image-turbo
+```
+
 ## Project layout
 
 ```
@@ -98,7 +139,8 @@ mac-image-gen/
         └── models/
             ├── __init__.py
             ├── base.py          # BaseImageGenerator abstract class
-            └── flux2_klein.py   # FLUX.2 Klein 4B implementation
+            ├── flux2_klein.py   # FLUX.2 Klein 4B implementation
+            └── z_image_turbo.py # Z-Image Turbo implementation
 ```
 
 ## Adding a new model
